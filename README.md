@@ -1,55 +1,37 @@
-<div align="center">
-
 # Gideon Bawa
 
-### Frontend & AI-Enhanced Developer building reliable software systems, AI agent workflows, and production-oriented web applications.
+**AI Product Engineer · Full-stack development · Lagos, Nigeria (UTC+1)**
 
-[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-gideonbawa--website.netlify.app-00cea8?style=for-the-badge&logo=netlify&logoColor=white)](https://gideonbawa-website.netlify.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gideon-bawa-76226922a/)
-[![GitHub](https://img.shields.io/badge/GitHub-bawagideon-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bawagideon)
+I build AI products that let people check the answers they get. I work on the search behind a citation, the interface that shows the original passage and the systems that keep a product running when a provider fails.
 
----
+[Engineering portfolio](https://gideonbawa-website.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/gideon-bawa-52894a388/) · Open to remote roles worldwide
 
-</div>
+## Try the products
 
-## 📌 Executive Engineering Overview
+- **[Deep Roots](https://deep-roots-neon.vercel.app/)** — Start with a photo, phrase or link. Explore a map of connected ideas and see which claims are established, open to interpretation or still unanswered.
+- **[Bible Rhema AI](https://bible-rhema-ai.vercel.app/)** — Study a passage alongside cross-references and original-language word roots, then carry your notes into a sermon draft.
+- **[DocuPilot](https://gideonbawa-website.netlify.app/work/docupilot/)** — See how keyword and vector search work together to find the passage behind a document answer.
 
-I architect and deliver production-grade software systems with an uncompromising focus on **resilience, determinism, and verified invariants**. My work bridges modern, high-performance web frontends with fault-tolerant backend architectures, multi-tenant billing infrastructures, and autonomous agent orchestration loops.
+## Explore the code
 
-Every deliverable in my public portfolio is built against automated adversarial verification suites, ensuring **0% simulated metrics and 100% verified execution truth**.
+| Repository | Engineering question |
+| --- | --- |
+| [DocuPilot](https://github.com/bawagideon/docupilot) | How do you trace a generated answer back to a verbatim citation? |
+| [EvalForge](https://github.com/bawagideon/evalforge) | Can a test suite catch a drop in answer quality before a prompt change ships? |
+| [ModelGate](https://github.com/bawagideon/modelgate) | How should an app switch model providers while respecting a spending limit? |
+| [SupportOps AI](https://github.com/bawagideon/supportops-ai) | When should a support agent hand a ticket to a person? |
+| [Webhook Billing Bridge](https://github.com/bawagideon/webhook-billing-bridge) | What happens when two workers receive the same payment event? |
+| [Spreadsheet Chaos Cleaner](https://github.com/bawagideon/spreadsheet-chaos-cleaner) | How do you normalize messy CRM exports and remove duplicate contacts? |
 
----
+## Inside Webhook Billing Bridge
 
-## ⚡ Core Engineering Competencies
+A payment provider can retry an event before the first request finishes. If two workers both check for a receipt before either writes it, both can dispatch the same event.
 
-| Domain | Architectural Focus & Invariants |
-| :--- | :--- |
-| **High-Concurrency Systems** | Atomic memory locking, race-condition mitigation, idempotent deduplication, zero-duplicate downstream dispatch. |
-| **Defensive Security & Cryptography** | Timing-safe HMAC-SHA256 signature verification, replay attack prevention (TTL timestamp windows), raw payload quarantine. |
-| **Frontend & 3D Interactive Web** | React 18, Next.js 15, TypeScript, Tailwind CSS, Three.js, WebGL, responsive glassmorphism, performance budgeting. |
-| **Autonomous AI Workflows** | Governed agent orchestration (Gideon AI HQ), deterministic state machines, human-in-the-loop authority gates, durable event queues. |
-| **Double-Entry Financial Ledgers** | Atomic spend pre-allocation holds, provider webhook reconciliation, immutable event-sourced transaction ledgers. |
+I use an atomic claim on the event ID. The gateway checks the timestamp and signature first, then only the worker that claims the event can dispatch it. In a test with 20 concurrent threads, the bridge recorded no duplicate downstream deliveries.
 
----
+<details>
+<summary>See the Stripe event flow</summary>
 
-## 🏆 Featured Flagship Deliverable
-
-### [⚡ Webhook Billing Bridge](https://github.com/bawagideon/webhook-billing-bridge)
-> **High-reliability payment webhook gateway with timing-safe HMAC-SHA256 verification, atomic event deduplication, and isolated sandbox simulation.**
-
-* **Category:** Distributed Systems & Payment Infrastructure
-* **Repository:** [bawagideon/webhook-billing-bridge](https://github.com/bawagideon/webhook-billing-bridge)
-* **Interactive Simulator:** [Live Client-Side Sandbox](https://github.com/bawagideon/webhook-billing-bridge/blob/main/public/index.html)
-* **Automated CI:** [![CI](https://github.com/bawagideon/webhook-billing-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/bawagideon/webhook-billing-bridge/actions)
-
-#### Verified Benchmark Evidence (Dynamic Sentinel QA)
-* **Test Suite:** 11 passing automated integration tests (0 failures).
-* **Concurrency Proof:** **0 duplicate downstream deliveries across 20 concurrent threads** under parallel load assault.
-* **Side-Channel Protection:** Timing-safe buffer comparison eliminating timing attack vulnerabilities.
-* **Replay Attack Window:** Strict $\le 300\text{s}$ timestamp decay enforcement.
-* **Audit Seal:** `ev-qa-contract-1790547094069-41f1e2d3`
-
-#### System Architecture & Event Flow
 ```mermaid
 sequenceDiagram
     autonumber
@@ -76,34 +58,12 @@ sequenceDiagram
     Dispatcher-->>Gateway: 200 OK Accepted
 ```
 
----
+</details>
 
-## 🛠️ Tech Stack & Ecosystem
+## Tools I use
 
-```text
-Languages:       TypeScript, JavaScript (ESNext), Python, SQL
-Frontend:        React, Next.js, Tailwind CSS, Three.js, Framer Motion, HTML5/CSS3
-Backend:         Node.js, Express, REST APIs, Webhooks, Serverless Functions
-Databases & ORM: PostgreSQL, Supabase, SQLite, Redis / In-Memory KV
-Security & QA:   HMAC-SHA256, Timing-Safe Buffers, Jest, Vitest, GitHub Actions CI/CD
-DevOps & Cloud:  Git, Docker, Netlify, Vercel, Supabase Cloud
-```
+- **AI and data** — Python, PostgreSQL, pgvector, LangGraph, Supabase
+- **Web applications** — TypeScript, React, Next.js, Node.js, Express, Three.js
+- **Testing and delivery** — Jest, Vitest, GitHub Actions, Docker, Vercel, Netlify
 
----
-
-## 🌐 Live Projects & Interactive Demos
-
-* 🌐 **[3D Interactive Portfolio](https://gideonbawa-website.netlify.app/):** Explore 17 production projects, WebGL 3D canvas animations, interactive category filtering, and verified deliverable cards.
-* 🛡️ **[Gideon AI HQ](https://github.com/bawagideon):** Autonomous AI workforce control plane orchestrating distributed digital employees with human-in-the-loop governance.
-
----
-
-## 📬 Let's Connect
-
-* **Email:** [bawagideon98@gmail.com](mailto:bawagideon98@gmail.com)
-* **LinkedIn:** [linkedin.com/in/gideon-bawa-76226922a](https://www.linkedin.com/in/gideon-bawa-76226922a/)
-* **Portfolio:** [gideonbawa-website.netlify.app](https://gideonbawa-website.netlify.app)
-
-<div align="center">
-  <sub>Engineered with deterministic verification and continuous architectural governance.</sub>
-</div>
+Have a product or role in mind? [Message me on LinkedIn](https://www.linkedin.com/in/gideon-bawa-52894a388/) with the workflow you want to improve.
