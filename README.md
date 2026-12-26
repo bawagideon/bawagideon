@@ -1,8 +1,8 @@
 # Gideon Bawa
 
-**AI Product Engineer · Full-stack development · Lagos, Nigeria (UTC+1)**
+**Full-Stack AI Product Engineer · Lagos, Nigeria (UTC+1)**
 
-I build AI products that let people check the answers they get. I work on the search behind a citation, the interface that shows the original passage and the systems that keep a product running when a provider fails.
+I build web apps for teams that need to check an AI answer or process a payment safely. In [DocuPilot](https://github.com/bawagideon/docupilot), readers can compare an answer with the original passage. In [Webhook Billing Bridge](https://github.com/bawagideon/webhook-billing-bridge), I tested what happens when 20 threads try to handle the same payment event at once.
 
 [Engineering portfolio](https://gideonbawa-website.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/gideon-bawa-52894a388/) · Open to remote roles worldwide
 
